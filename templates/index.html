@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NutriFit AI</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2563eb;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .results {
+            margin-top: 25px;
+            padding: 20px;
+            background: #eef4ff;
+            border-radius: 10px;
+        }
+
+        .food-card {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border-left: 5px solid #2563eb;
+        }
+
+        .stat {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+            margin-top: -10px;
+            margin-bottom: 10px;
+            display: none;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h1>NutriFit AI</h1>
+
+        <form action="/predict" method="POST" id="nutritionForm">
+
+            <input type="number" name="age" id="age"
+                   placeholder="Age" min="1" max="100" required>
+            <div class="error" id="ageError">Age must be between 1 and 100</div>
+
+            <input type="number" name="weight" id="weight"
+                   placeholder="Weight (kg)" min="1" max="300" required>
+            <div class="error" id="weightError">Weight must be between 1 and 300 kg</div>
+
+            <input type="number" name="height" id="height"
+                   placeholder="Height (cm)" min="50" max="250" required>
+            <div class="error" id="heightError">Height must be between 50 and 250 cm</div>
+
+        <label style="font-weight:bold; color:#2c3e50;">Fitness Goal</label>
+            <select name="goal">
+                <option value="muscle_gain">Muscle Gain</option>
+                <option value="fat_loss">Fat Loss</option>
+                <option value="weight_gain">Weight Gain</option>
+            </select>
+            
+        <label style="font-weight:bold; color:#2c3e50;">Activity Type</label>
+            <select name="activity">
+                <option value="low">Low Activity</option>
+                <option value="moderate">Moderate Activity</option>
+                <option value="high">High Activity</option>
+            </select>
+
+            <button type="submit">Generate Plan</button>
+
+        </form>
+
+        {% if calories %}
+
+        <div class="results">
+
+            <h2>Your Nutrition Plan</h2>
+
+            <div class="stat">
+                🔥 Calories Needed: <strong>{{ calories }}</strong> kcal/day
+            </div>
+
+            <div class="stat">
+                💪 Protein Needed: <strong>{{ protein }}</strong> g/day
+            </div>
+
+            <h3>Recommended Supplements</h3>
+            <ul>
+                {% for s in supplements %}
+                    <li>{{ s }}</li>
+                {% endfor %}
+            </ul>
+
+            <h3>Recommended Foods</h3>
+            {% for food in foods %}
+            <div class="food-card">
+                <strong>{{ food['Food'] }}</strong>
+                <p>Calories: {{ food['Calories_100g'] }} kcal / 100g</p>
+                <p>Protein: {{ food['Protein_100g'] }} g / 100g</p>
+                <p>Best Meal: {{ food['Meal'] }}</p>
+            </div>
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById('nutritionForm');
+    const fields = {
+        age:    { id: 'age',    error: 'ageError',    min: 1,  max: 100 },
+        weight: { id: 'weight', error: 'weightError', min: 1,  max: 300 },
+        height: { id: 'height', error: 'heightError', min: 50, max: 250 }
+    };
+
+    // Block minus, plus and e key on all number inputs
+    document.querySelectorAll('input[type="number"]').forEach(function(input) {
+        input.addEventListener('keydown', function(e) {
+            if (e.key === '-' || e.key === 'e' || e.key === '+') {
+                e.preventDefault();
+            }
+        });
+
+        // Fix value if user uses arrow keys to go below min
+        input.addEventListener('input', function() {
+            if (this.value < 0) this.value = 1;
+        });
+    });
+
+    // Validate on submit
+    form.addEventListener('submit', function(e) {
+        let valid = true;
+
+        Object.values(fields).forEach(function(field) {
+            const input = document.getElementById(field.id);
+            const error = document.getElementById(field.error);
+            const value = parseFloat(input.value);
+
+            if (!value || value < field.min || value > field.max) {
+                error.style.display = 'block';
+                input.style.border = '1px solid red';
+                valid = false;
+            } else {
+                error.style.display = 'none';
+                input.style.border = '1px solid #ccc';
+            }
+        });
+
+        if (!valid) e.preventDefault();
+    });
+</script>
+
+</body>
+</html>
