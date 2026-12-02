@@ -1,1 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriFit AI | Eat Smart. Train Hard. Live Well.</title>
 
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f8fafc;
+            color: #172033;
+        }
+
+        /* Navigation */
+        nav {
+            height: 65px;
+            padding: 0 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: #22ae83;
+        }
+
+        .logo span {
+            color: #398bdc;
+        }
+
+        nav ul {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav ul a {
+            text-decoration: none;
+            color: #475569;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        nav ul a:hover {
+            color: #22ae83;
+        }
+
+        .nav-btn, .primary-btn {
+            background: linear-gradient(120deg, #22bd79, #398ce5);
+            color: white !important;
+            padding: 11px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover, .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(34,174,131,0.2);
+        }
+
+        /* Hero section */
+        .hero {
+            min-height: 520px;
+            padding: 85px 20px 65px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 10% 20%, #dff8eb, transparent 40%),
+                radial-gradient(circle at 90% 70%, #e3eaff, transparent 45%),
+                linear-gradient(120deg, #f5fcf8, #f7f9ff);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 9px 17px;
+            border: 1px solid #a8dfc6;
+            border-radius: 30px;
+            color: #20966c;
+            background: #e5f8ef;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 60px);
+            line-height: 1.2;
+            font-weight: 850;
+            margin-bottom: 22px;
+            color: #111827;
+        }
+
+        .gradient-text {
+            background: linear-gradient(100deg, #22bd79, #398ce5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            max-width: 570px;
+            margin: 0 auto 32px;
+            color: #64748b;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .secondary-btn {
+            display: inline-block;
+            padding: 11px 25px;
+            border-radius: 30px;
+            border: 1px solid #dce3eb;
+            background: white;
+            color: #172033;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .secondary-btn:hover {
+            background: #f1f5f9;
+        }
+
+        .goal-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 38px;
+        }
+
+        .goal-tags span {
+            padding: 10px 18px;
+            border-radius: 25px;
+            background: white;
+            color: #64748b;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* Common sections */
+        section {
+            padding: 75px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 34px;
+            margin-bottom: 12px;
+            color: #172033;
+        }
+
+        .section-title p {
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        /* Features */
+        .features {
+            background: white;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            padding: 30px 25px;
+            border: 1px solid #edf0f4;
+            border-radius: 17px;
+            background: #ffffff;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 12px;
+            font-size: 19px;
+        }
+
+        .feature-card p {
+            color: #718096;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* How it works */
+        .how {
+            background: #f4f8fc;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .step-number {
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(120deg, #22bd79, #398ce5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .step h3 {
+            margin-bottom: 12px;
+        }
+
+        .step p {
+            color: #718096;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* Goals */
+        .goals {
+            background: white;
+        }
+
+        .goal-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .goal-card {
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 17px;
+            background: #f8fafc;
+            border: 1px solid #edf0f4;
+        }
+
+        .goal-card .emoji {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .goal-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .goal-card p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Final CTA */
+        .cta {
+            text-align: center;
+            background: linear-gradient(120deg, #e3f8ed, #e7efff);
+        }
+
+        .cta h2 {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #64748b;
+            margin-bottom: 28px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 25px;
+            text-align: center;
+            background: #172033;
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 4%;
+            }
+
+            nav ul {
+                gap: 12px;
+            }
+
+            nav ul a {
+                font-size: 12px;
+            }
+
+            .nav-btn {
+                padding: 9px 13px;
+            }
+
+            .feature-grid, .steps, .goal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 55px 6%;
+            }
+
+            .hero {
+                padding-top: 65px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                height: auto;
+                padding: 15px;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            nav ul {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            nav ul li:nth-child(1),
+            nav ul li:nth-child(2),
+            nav ul li:nth-child(3) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">✿ NutriFit <span>AI</span></div>
+
+        <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#goals">Goals</a></li>
+            <li><a href="/plan" class="nav-btn">Get Started</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+
+        <div class="tag">🏋️ AI-POWERED NUTRITION PLANNING</div>
+
+        <h1>
+            Eat Smart.<br>
+            <span class="gradient-text">
+                Train Hard. Live Well.
+            </span>
+        </h1>
+
+        <p>
+            Enter your stats and let our AI build a personalised
+            nutrition plan — complete with calorie targets,
+            food recommendations, and supplement advice.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/plan" class="primary-btn">🚀 Get My Plan</a>
+            <a href="#how-it-works" class="secondary-btn">
+                How It Works
+            </a>
+        </div>
+
+        <div class="goal-tags">
+            <span>🏋️ Muscle Gain</span>
+            <span>🔥 Fat Loss</span>
+            <span>⚖️ Weight Maintenance</span>
+            <span>📊 BMI Analysis</span>
+        </div>
+
+    </header>
+
+    <!-- Features -->
+    <section class="features" id="features">
+
+        <div class="section-title">
+            <h2>Why Choose NutriFit AI?</h2>
+            <p>Everything you need to make smarter nutrition decisions.</p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">🔥</div>
+                <h3>Calorie Calculation</h3>
+                <p>
+                    Calculate your daily calorie requirements
+                    using BMR and TDEE calculations based on
+                    your body measurements and activity level.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🥗</div>
+                <h3>Food Recommendations</h3>
+                <p>
+                    Discover suitable food options based on
+                    your fitness goal and nutritional requirements.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💪</div>
+                <h3>Protein Planning</h3>
+                <p>
+                    Get a daily protein target based on your
+                    body weight to help support your fitness goals.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💊</div>
+                <h3>Supplement Suggestions</h3>
+                <p>
+                    Explore supplement suggestions associated
+                    with your selected fitness goal.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Personalised Goals</h3>
+                <p>
+                    Choose muscle gain, fat loss or maintenance
+                    and receive recommendations accordingly.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Simple and Fast</h3>
+                <p>
+                    Enter your details and generate your
+                    nutrition plan in just a few steps.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how" id="how-it-works">
+
+        <div class="section-title">
+            <h2>How It Works</h2>
+            <p>Get your personalised nutrition plan in three simple steps.</p>
+        </div>
+
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Enter Your Details</h3>
+                <p>
+                    Provide your age, weight, height and
+                    daily activity level.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Select Your Goal</h3>
+                <p>
+                    Choose your fitness goal:
+                    muscle gain, fat loss or maintenance.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Get Your Plan</h3>
+                <p>
+                    Receive your calorie target, protein
+                    requirement, food and supplement suggestions.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Fitness Goals -->
+    <section class="goals" id="goals">
+
+        <div class="section-title">
+            <h2>Choose Your Fitness Goal</h2>
+            <p>Your nutrition plan starts with your personal goal.</p>
+        </div>
+
+        <div class="goal-grid">
+
+            <div class="goal-card">
+                <div class="emoji">🏋️</div>
+                <h3>Muscle Gain</h3>
+                <p>
+                    Discover protein-rich food recommendations
+                    and calorie targets designed around muscle gain.
+                </p>
+            </div>
+
+            <div class="goal-card">
+                <div class="emoji">🔥</div>
+                <h3>Fat Loss</h3>
+                <p>
+                    Explore lower-calorie food options and
+                    protein recommendations for your goal.
+                </p>
+            </div>
+
+            <div class="goal-card">
+                <div class="emoji">⚖️</div>
+                <h3>Maintenance</h3>
+                <p>
+                    Find balanced food recommendations
+                    to support your daily nutrition needs.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+
+        <h2>Ready to Start Your Fitness Journey?</h2>
+
+        <p>
+            Make smarter food choices and take the next step
+            towards your fitness goals.
+        </p>
+
+        <a href="/plan" class="primary-btn">
+            🚀 Create My Nutrition Plan
+        </a>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 NutriFit AI. All Rights Reserved.</p>
+        <p style="margin-top:8px;">
+            Eat Smart. Train Hard. Live Well.
+        </p>
+    </footer>
+
+</body>
+</html>
