@@ -6,8 +6,15 @@ app = Flask(__name__)
 # Load nutrition dataset
 df = pd.read_excel("NutriFit_Foods_Dataset.xlsx")
 
+# Homepage – Landing Page
 @app.route('/')
 def home():
+    return render_template('landing.html')
+
+
+# Nutrition Planner – Input Form
+@app.route('/plan')
+def plan():
     return render_template('index.html')
 
 @app.route('/predict', methods=['POST'])
