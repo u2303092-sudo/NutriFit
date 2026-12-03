@@ -2,4 +2,6 @@ Flask
 pandas
 numpy
 openpyxl
+joblib
+scikit-learn
 gunicorn

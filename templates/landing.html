@@ -1,379 +1,561 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NutriFit AI | Eat Smart. Train Hard. Live Well.</title>
+    <title>NutriFit AI — Your Personal Nutrition Coach</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
     <style>
-        * {
+        *, *::before, *::after {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        :root {
+            --green: #22c55e;
+            --orange: #f97316;
+            --purple: #a855f7;
+            --blue: #3b82f6;
+            --dark: #0f172a;
+            --light: #f8fafc;
+        }
+
+        html {
             scroll-behavior: smooth;
         }
 
         body {
-            background: #f8fafc;
-            color: #172033;
+            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
         }
 
-        /* Navigation */
+        /* NAVIGATION */
         nav {
-            height: 65px;
-            padding: 0 6%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: white;
-            position: sticky;
+            position: fixed;
             top: 0;
+            left: 0;
+            right: 0;
             z-index: 100;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
-        }
-
-        .logo {
-            font-size: 23px;
-            font-weight: 800;
-            color: #22ae83;
-        }
-
-        .logo span {
-            color: #398bdc;
-        }
-
-        nav ul {
             display: flex;
             align-items: center;
-            gap: 30px;
+            justify-content: space-between;
+            padding: 18px 48px;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .nav-logo {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--green), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
             list-style: none;
         }
 
-        nav ul a {
+        .nav-links a {
             text-decoration: none;
             color: #475569;
-            font-size: 14px;
             font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
         }
 
-        nav ul a:hover {
-            color: #22ae83;
+        .nav-links a:hover {
+            color: var(--dark);
         }
 
-        .nav-btn, .primary-btn {
-            background: linear-gradient(120deg, #22bd79, #398ce5);
+        .nav-cta {
+            background: linear-gradient(135deg, var(--green), var(--blue));
             color: white !important;
-            padding: 11px 24px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            display: inline-block;
-            transition: 0.3s;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 700 !important;
         }
 
-        .nav-btn:hover, .primary-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(34,174,131,0.2);
-        }
-
-        /* Hero section */
-        .hero {
-            min-height: 520px;
-            padding: 85px 20px 65px;
-            text-align: center;
-            background:
-                radial-gradient(circle at 10% 20%, #dff8eb, transparent 40%),
-                radial-gradient(circle at 90% 70%, #e3eaff, transparent 45%),
-                linear-gradient(120deg, #f5fcf8, #f7f9ff);
-        }
-
-        .tag {
-            display: inline-block;
-            padding: 9px 17px;
-            border: 1px solid #a8dfc6;
-            border-radius: 30px;
-            color: #20966c;
-            background: #e5f8ef;
-            font-size: 12px;
+        /* BUTTONS */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--green), var(--blue));
+            color: white;
+            padding: 16px 36px;
+            border-radius: 50px;
             font-weight: 700;
-            letter-spacing: 1px;
-            margin-bottom: 25px;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(34,197,94,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(34,197,94,0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--dark);
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            border: 2px solid #e2e8f0;
+            transition: 0.2s;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--green);
+            transform: translateY(-2px);
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 20% 30%, rgba(34,197,94,0.15), transparent 70%),
+                radial-gradient(ellipse 50% 60% at 80% 70%, rgba(59,130,246,0.15), transparent 70%),
+                radial-gradient(ellipse 40% 40% at 60% 20%, rgba(249,115,22,0.1), transparent 60%);
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 780px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(34,197,94,0.15), rgba(59,130,246,0.15));
+            border: 1px solid rgba(34,197,94,0.3);
+            color: #16a34a;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 8px 18px;
+            border-radius: 50px;
+            margin-bottom: 24px;
         }
 
         .hero h1 {
-            font-size: clamp(38px, 6vw, 60px);
-            line-height: 1.2;
-            font-weight: 850;
-            margin-bottom: 22px;
-            color: #111827;
+            font-family: 'Nunito', sans-serif;
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--dark);
         }
 
-        .gradient-text {
-            background: linear-gradient(100deg, #22bd79, #398ce5);
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--green), var(--blue));
             -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            -webkit-text-fill-color: transparent;
         }
 
         .hero p {
-            max-width: 570px;
-            margin: 0 auto 32px;
+            font-size: 1.2rem;
             color: #64748b;
-            font-size: 17px;
-            line-height: 1.8;
+            line-height: 1.7;
+            margin: 0 auto 40px;
+            max-width: 560px;
         }
 
-        .hero-buttons {
+        .hero-btns {
             display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .secondary-btn {
-            display: inline-block;
-            padding: 11px 25px;
-            border-radius: 30px;
-            border: 1px solid #dce3eb;
-            background: white;
-            color: #172033;
-            text-decoration: none;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-
-        .secondary-btn:hover {
-            background: #f1f5f9;
-        }
-
-        .goal-tags {
-            display: flex;
+            gap: 16px;
             justify-content: center;
             flex-wrap: wrap;
+        }
+
+        .pills {
+            display: flex;
             gap: 12px;
-            margin-top: 38px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 48px;
         }
 
-        .goal-tags span {
-            padding: 10px 18px;
-            border-radius: 25px;
+        .pill {
             background: white;
-            color: #64748b;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-            font-size: 13px;
+            border: 1px solid #e2e8f0;
+            border-radius: 50px;
+            padding: 10px 20px;
+            font-size: 0.88rem;
             font-weight: 600;
+            color: #475569;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            animation: float 3s ease-in-out infinite;
         }
 
-        /* Common sections */
-        section {
-            padding: 75px 8%;
+        .pill:nth-child(2) { animation-delay: 0.5s; }
+        .pill:nth-child(3) { animation-delay: 1s; }
+        .pill:nth-child(4) { animation-delay: 1.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* STATS */
+        .stats {
+            background: var(--dark);
+            padding: 55px 24px;
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Nunito', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--green), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        /* COMMON SECTION STYLES */
+        .section-tag {
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 12px;
         }
 
         .section-title {
+            font-family: 'Nunito', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 900;
             text-align: center;
-            margin-bottom: 45px;
+            margin-bottom: 55px;
+            color: var(--dark);
         }
 
-        .section-title h2 {
-            font-size: 34px;
-            margin-bottom: 12px;
-            color: #172033;
-        }
-
-        .section-title p {
-            color: #718096;
-            line-height: 1.7;
-        }
-
-        /* Features */
+        /* FEATURES */
         .features {
-            background: white;
+            padding: 100px 24px;
+            max-width: 1100px;
+            margin: auto;
         }
 
-        .feature-grid {
+        .features-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
         }
 
         .feature-card {
-            padding: 30px 25px;
-            border: 1px solid #edf0f4;
-            border-radius: 17px;
-            background: #ffffff;
-            transition: 0.3s;
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            transition: transform 0.25s, box-shadow 0.25s;
         }
 
         .feature-card:hover {
             transform: translateY(-6px);
-            box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
         }
 
         .feature-icon {
-            font-size: 32px;
-            margin-bottom: 18px;
-        }
-
-        .feature-card h3 {
-            margin-bottom: 12px;
-            font-size: 19px;
-        }
-
-        .feature-card p {
-            color: #718096;
-            line-height: 1.7;
-            font-size: 14px;
-        }
-
-        /* How it works */
-        .how {
-            background: #f4f8fc;
-        }
-
-        .steps {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-        }
-
-        .step {
-            text-align: center;
-            padding: 25px;
-        }
-
-        .step-number {
-            width: 55px;
-            height: 55px;
-            margin: 0 auto 20px;
-            border-radius: 50%;
-            background: linear-gradient(120deg, #22bd79, #398ce5);
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+        }
+
+        .icon-green  { background: rgba(34,197,94,0.12); }
+        .icon-orange { background: rgba(249,115,22,0.12); }
+        .icon-purple { background: rgba(168,85,247,0.12); }
+        .icon-blue   { background: rgba(59,130,246,0.12); }
+
+        .feature-card h3 {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .feature-card p {
+            color: #64748b;
+            font-size: 0.93rem;
+            line-height: 1.65;
+        }
+
+        /* HOW IT WORKS */
+        .how {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            padding: 100px 24px;
             color: white;
-            font-size: 22px;
-            font-weight: 700;
+        }
+
+        .how .section-tag {
+            color: var(--green);
+        }
+
+        .how .section-title {
+            color: white;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 0 24px;
+            position: relative;
+        }
+
+        .step:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -8px;
+            top: 28px;
+            color: var(--green);
+            font-size: 1.4rem;
+            font-weight: 900;
+        }
+
+        .step-num {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--green), var(--blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: white;
+            margin: 0 auto 20px;
         }
 
         .step h3 {
-            margin-bottom: 12px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            color: white;
         }
 
         .step p {
-            color: #718096;
-            line-height: 1.7;
-            font-size: 14px;
+            color: #94a3b8;
+            font-size: 0.88rem;
+            line-height: 1.6;
         }
 
-        /* Goals */
+        /* FITNESS GOALS */
         .goals {
-            background: white;
+            padding: 100px 24px;
+            max-width: 1100px;
+            margin: auto;
         }
 
-        .goal-grid {
+        .goals-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
         }
 
         .goal-card {
-            padding: 30px 20px;
-            text-align: center;
-            border-radius: 17px;
-            background: #f8fafc;
-            border: 1px solid #edf0f4;
+            border-radius: 24px;
+            padding: 36px 28px;
+            color: white;
+            transition: transform 0.25s;
         }
 
-        .goal-card .emoji {
-            font-size: 38px;
-            margin-bottom: 15px;
+        .goal-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .goal-card.muscle {
+            background: linear-gradient(135deg, #16a34a, #22c55e);
+        }
+
+        .goal-card.fatloss {
+            background: linear-gradient(135deg, #ea580c, #f97316);
+        }
+
+        .goal-card.maintenance {
+            background: linear-gradient(135deg, #7c3aed, #a855f7);
         }
 
         .goal-card h3 {
-            margin-bottom: 10px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 900;
+            margin-bottom: 12px;
         }
 
         .goal-card p {
-            color: #718096;
-            font-size: 14px;
-            line-height: 1.7;
+            font-size: 0.93rem;
+            opacity: 0.9;
+            line-height: 1.65;
+            margin-bottom: 24px;
         }
 
-        /* Final CTA */
-        .cta {
+        .goal-card .tag {
+            background: rgba(255,255,255,0.2);
+            border-radius: 50px;
+            padding: 5px 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-block;
+            margin: 4px 4px 0 0;
+        }
+
+        /* CALL TO ACTION */
+        .cta-section {
+            padding: 100px 24px;
             text-align: center;
-            background: linear-gradient(120deg, #e3f8ed, #e7efff);
+            background: linear-gradient(135deg, rgba(34,197,94,0.08), rgba(59,130,246,0.08));
         }
 
-        .cta h2 {
-            font-size: 34px;
-            margin-bottom: 15px;
+        .cta-section h2 {
+            font-family: 'Nunito', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            margin-bottom: 16px;
+            color: var(--dark);
         }
 
-        .cta p {
+        .cta-section p {
             color: #64748b;
-            margin-bottom: 28px;
+            font-size: 1.1rem;
+            margin-bottom: 36px;
         }
 
-        /* Footer */
+        /* FOOTER */
         footer {
-            padding: 25px;
+            background: var(--dark);
+            color: #94a3b8;
             text-align: center;
-            background: #172033;
-            color: #cbd5e1;
-            font-size: 13px;
+            padding: 32px 24px;
+            font-size: 0.88rem;
         }
 
-        /* Responsive design */
+        footer span {
+            background: linear-gradient(135deg, var(--green), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        /* RESPONSIVE DESIGN */
         @media (max-width: 768px) {
             nav {
-                padding: 0 4%;
+                padding: 16px 20px;
             }
 
-            nav ul {
-                gap: 12px;
+            .nav-links {
+                gap: 14px;
             }
 
-            nav ul a {
-                font-size: 12px;
+            .nav-links a {
+                font-size: 0.8rem;
             }
 
-            .nav-btn {
+            .nav-cta {
                 padding: 9px 13px;
             }
 
-            .feature-grid, .steps, .goal-grid {
-                grid-template-columns: 1fr;
+            .stats {
+                gap: 35px;
             }
 
-            section {
-                padding: 55px 6%;
+            .step {
+                min-width: 100%;
+                padding: 20px;
             }
 
-            .hero {
-                padding-top: 65px;
+            .step:not(:last-child)::after {
+                display: none;
             }
         }
 
         @media (max-width: 480px) {
             nav {
-                height: auto;
-                padding: 15px;
                 flex-wrap: wrap;
                 gap: 12px;
             }
 
-            nav ul {
+            .nav-links {
                 width: 100%;
                 justify-content: space-between;
             }
 
-            nav ul li:nth-child(1),
-            nav ul li:nth-child(2),
-            nav ul li:nth-child(3) {
+            .nav-links li:nth-child(1),
+            .nav-links li:nth-child(2),
+            .nav-links li:nth-child(3) {
                 display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.6rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                padding: 13px 24px;
             }
         }
     </style>
@@ -381,92 +563,110 @@
 
 <body>
 
-    <!-- Navigation -->
+    <!-- NAVIGATION -->
     <nav>
-        <div class="logo">✿ NutriFit <span>AI</span></div>
+        <div class="nav-logo">🥗 NutriFit AI</div>
 
-        <ul>
+        <ul class="nav-links">
             <li><a href="#features">Features</a></li>
-            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#how">How It Works</a></li>
             <li><a href="#goals">Goals</a></li>
-            <li><a href="/plan" class="nav-btn">Get Started</a></li>
+            <li><a href="/plan" class="nav-cta">Get Started</a></li>
         </ul>
     </nav>
 
-    <!-- Hero -->
-    <header class="hero">
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-bg"></div>
 
-        <div class="tag">🏋️ AI-POWERED NUTRITION PLANNING</div>
+        <div class="hero-content">
+            <div class="hero-badge">✨ Personalised Nutrition Planning</div>
 
-        <h1>
-            Eat Smart.<br>
-            <span class="gradient-text">
-                Train Hard. Live Well.
-            </span>
-        </h1>
+            <h1>
+                Eat Smart.<br>
+                <span class="highlight">Train Hard. Live Well.</span>
+            </h1>
 
-        <p>
-            Enter your stats and let our AI build a personalised
-            nutrition plan — complete with calorie targets,
-            food recommendations, and supplement advice.
-        </p>
+            <p>
+                Enter your details and get a personalised nutrition plan
+                with calorie targets, food recommendations and
+                supplement suggestions based on your fitness goals.
+            </p>
 
-        <div class="hero-buttons">
-            <a href="/plan" class="primary-btn">🚀 Get My Plan</a>
-            <a href="#how-it-works" class="secondary-btn">
-                How It Works
-            </a>
+            <div class="hero-btns">
+                <a href="/plan" class="btn-primary">🚀 Get My Plan</a>
+                <a href="#how" class="btn-secondary">How It Works</a>
+            </div>
+
+            <div class="pills">
+                <div class="pill">🏋️ Muscle Gain</div>
+                <div class="pill">🔥 Fat Loss</div>
+                <div class="pill">⚖️ Maintenance</div>
+                <div class="pill">📊 BMI Analysis</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat-item">
+            <div class="stat-num">BMR</div>
+            <div class="stat-label">Daily Energy Calculation</div>
         </div>
 
-        <div class="goal-tags">
-            <span>🏋️ Muscle Gain</span>
-            <span>🔥 Fat Loss</span>
-            <span>⚖️ Weight Maintenance</span>
-            <span>📊 BMI Analysis</span>
+        <div class="stat-item">
+            <div class="stat-num">TDEE</div>
+            <div class="stat-label">Activity-Based Calories</div>
         </div>
 
-    </header>
+        <div class="stat-item">
+            <div class="stat-num">3</div>
+            <div class="stat-label">Fitness Goals</div>
+        </div>
 
-    <!-- Features -->
+        <div class="stat-item">
+            <div class="stat-num">🥗</div>
+            <div class="stat-label">Food Recommendations</div>
+        </div>
+    </div>
+
+    <!-- FEATURES -->
     <section class="features" id="features">
 
-        <div class="section-title">
-            <h2>Why Choose NutriFit AI?</h2>
-            <p>Everything you need to make smarter nutrition decisions.</p>
-        </div>
+        <div class="section-tag">What We Offer</div>
+        <div class="section-title">Everything You Need for Better Nutrition</div>
 
-        <div class="feature-grid">
+        <div class="features-grid">
 
             <div class="feature-card">
-                <div class="feature-icon">🔥</div>
-                <h3>Calorie Calculation</h3>
+                <div class="feature-icon icon-green">📊</div>
+                <h3>BMI Analysis</h3>
                 <p>
-                    Calculate your daily calorie requirements
-                    using BMR and TDEE calculations based on
-                    your body measurements and activity level.
+                    Calculate your Body Mass Index using your height
+                    and weight to understand your current BMI category.
                 </p>
             </div>
 
             <div class="feature-card">
-                <div class="feature-icon">🥗</div>
+                <div class="feature-icon icon-orange">🔥</div>
+                <h3>Calorie Targets</h3>
+                <p>
+                    Calculate your BMR and TDEE using the
+                    Mifflin-St Jeor formula and your activity level.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon icon-purple">🥗</div>
                 <h3>Food Recommendations</h3>
                 <p>
-                    Discover suitable food options based on
-                    your fitness goal and nutritional requirements.
+                    Explore food options based on your selected
+                    fitness goal and nutritional requirements.
                 </p>
             </div>
 
             <div class="feature-card">
-                <div class="feature-icon">💪</div>
-                <h3>Protein Planning</h3>
-                <p>
-                    Get a daily protein target based on your
-                    body weight to help support your fitness goals.
-                </p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">💊</div>
+                <div class="feature-icon icon-blue">💊</div>
                 <h3>Supplement Suggestions</h3>
                 <p>
                     Explore supplement suggestions associated
@@ -474,39 +674,19 @@
                 </p>
             </div>
 
-            <div class="feature-card">
-                <div class="feature-icon">🎯</div>
-                <h3>Personalised Goals</h3>
-                <p>
-                    Choose muscle gain, fat loss or maintenance
-                    and receive recommendations accordingly.
-                </p>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">⚡</div>
-                <h3>Simple and Fast</h3>
-                <p>
-                    Enter your details and generate your
-                    nutrition plan in just a few steps.
-                </p>
-            </div>
-
         </div>
     </section>
 
-    <!-- How It Works -->
-    <section class="how" id="how-it-works">
+    <!-- HOW IT WORKS -->
+    <section class="how" id="how">
 
-        <div class="section-title">
-            <h2>How It Works</h2>
-            <p>Get your personalised nutrition plan in three simple steps.</p>
-        </div>
+        <div class="section-tag">Simple Process</div>
+        <div class="section-title">How It Works</div>
 
         <div class="steps">
 
             <div class="step">
-                <div class="step-number">1</div>
+                <div class="step-num">1</div>
                 <h3>Enter Your Details</h3>
                 <p>
                     Provide your age, weight, height and
@@ -515,16 +695,16 @@
             </div>
 
             <div class="step">
-                <div class="step-number">2</div>
+                <div class="step-num">2</div>
                 <h3>Select Your Goal</h3>
                 <p>
-                    Choose your fitness goal:
-                    muscle gain, fat loss or maintenance.
+                    Choose muscle gain, fat loss or
+                    weight maintenance.
                 </p>
             </div>
 
             <div class="step">
-                <div class="step-number">3</div>
+                <div class="step-num">3</div>
                 <h3>Get Your Plan</h3>
                 <p>
                     Receive your calorie target, protein
@@ -535,66 +715,67 @@
         </div>
     </section>
 
-    <!-- Fitness Goals -->
+    <!-- FITNESS GOALS -->
     <section class="goals" id="goals">
 
-        <div class="section-title">
-            <h2>Choose Your Fitness Goal</h2>
-            <p>Your nutrition plan starts with your personal goal.</p>
-        </div>
+        <div class="section-tag">Fitness Goals</div>
+        <div class="section-title">Choose Your Fitness Goal</div>
 
-        <div class="goal-grid">
+        <div class="goals-grid">
 
-            <div class="goal-card">
-                <div class="emoji">🏋️</div>
-                <h3>Muscle Gain</h3>
+            <div class="goal-card muscle">
+                <h3>💪 Muscle Gain</h3>
                 <p>
-                    Discover protein-rich food recommendations
-                    and calorie targets designed around muscle gain.
+                    Support muscle development with suitable
+                    calorie targets and protein-rich food choices.
                 </p>
+                <span class="tag">Calorie Surplus</span>
+                <span class="tag">High Protein</span>
             </div>
 
-            <div class="goal-card">
-                <div class="emoji">🔥</div>
-                <h3>Fat Loss</h3>
+            <div class="goal-card fatloss">
+                <h3>🔥 Fat Loss</h3>
                 <p>
-                    Explore lower-calorie food options and
-                    protein recommendations for your goal.
+                    Work towards fat loss with adjusted calorie
+                    targets and suitable food recommendations.
                 </p>
+                <span class="tag">Calorie Deficit</span>
+                <span class="tag">Protein Focus</span>
             </div>
 
-            <div class="goal-card">
-                <div class="emoji">⚖️</div>
-                <h3>Maintenance</h3>
+            <div class="goal-card maintenance">
+                <h3>⚖️ Maintenance</h3>
                 <p>
-                    Find balanced food recommendations
-                    to support your daily nutrition needs.
+                    Maintain your current weight with balanced
+                    calorie targets and food recommendations.
                 </p>
+                <span class="tag">Balanced Calories</span>
+                <span class="tag">Balanced Nutrition</span>
             </div>
 
         </div>
     </section>
 
-    <!-- Call to Action -->
-    <section class="cta">
+    <!-- CALL TO ACTION -->
+    <section class="cta-section">
 
-        <h2>Ready to Start Your Fitness Journey?</h2>
+        <h2>Ready to Start Your Fitness Journey? 🚀</h2>
 
         <p>
             Make smarter food choices and take the next step
             towards your fitness goals.
         </p>
 
-        <a href="/plan" class="primary-btn">
-            🚀 Create My Nutrition Plan
-        </a>
+        <a href="/plan" class="btn-primary">Start Now →</a>
 
     </section>
 
-    <!-- Footer -->
+    <!-- FOOTER -->
     <footer>
-        <p>© 2026 NutriFit AI. All Rights Reserved.</p>
-        <p style="margin-top:8px;">
+        <p>
+            Built with ❤️ by <span>NutriFit AI</span>
+        </p>
+        <p style="margin-top: 8px;">
             Eat Smart. Train Hard. Live Well.
         </p>
     </footer>

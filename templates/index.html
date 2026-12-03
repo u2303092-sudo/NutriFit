@@ -1,85 +1,253 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>NutriFit AI</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NutriFit AI - Nutrition Planner</title>
 
     <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
             font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            margin: 0;
-            padding: 40px;
+            background: #f5f6fa;
+            padding: 25px 15px;
+            color: #333;
         }
 
         .container {
-            max-width: 900px;
+            max-width: 1000px;
             margin: auto;
-        }
-
-        .card {
             background: white;
             padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
         }
 
-        h1 {
+        h2 {
             text-align: center;
-            color: #2563eb;
+            font-size: 22px;
+            margin-bottom: 30px;
+            color: #333;
         }
 
-        input, select {
+        .calculator-form {
             width: 100%;
-            padding: 12px;
-            margin-top: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            box-sizing: border-box;
         }
 
-        button {
-            width: 100%;
-            padding: 12px;
-            border: none;
-            background: #2563eb;
-            color: white;
-            border-radius: 8px;
-            font-size: 16px;
-            cursor: pointer;
+        .field {
+            margin-bottom: 18px;
+            flex: 1;
+            min-width: 0;
         }
 
-        button:hover {
-            background: #1d4ed8;
-        }
-
-        .results {
-            margin-top: 25px;
-            padding: 20px;
-            background: #eef4ff;
-            border-radius: 10px;
-        }
-
-        .food-card {
-            background: white;
-            padding: 15px;
-            margin-bottom: 10px;
-            border-radius: 10px;
-            border-left: 5px solid #2563eb;
-        }
-
-        .stat {
-            font-size: 18px;
-            margin: 10px 0;
-        }
-
-        .error {
-            color: red;
+        .field label {
+            display: block;
             font-size: 14px;
-            margin-top: -10px;
-            margin-bottom: 10px;
+            margin-bottom: 7px;
+            color: #444;
+        }
+
+        input[type="number"],
+        select {
+            width: 100%;
+            height: 42px;
+            padding: 8px 10px;
+            border: 1px solid #d5d5d5;
+            border-radius: 5px;
+            background: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #087e78;
+        }
+
+        .field-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* Gender and Unit Selection */
+
+        .toggle {
+            display: flex;
+            gap: 8px;
+        }
+
+        .toggle label {
+            flex: 1;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .toggle input {
             display: none;
         }
+
+        .toggle span {
+            display: block;
+            padding: 11px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 13px;
+            text-align: center;
+            background: white;
+        }
+
+        .toggle input:checked + span {
+            background: #087e78;
+            color: white;
+            border-color: #087e78;
+        }
+
+        /* Generate Plan Button */
+
+        .calculate-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 5px;
+            background: #087e78;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .calculate-btn:hover {
+            background: #066a65;
+        }
+
+        /* Results */
+
+        .results {
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+            padding-top: 25px;
+        }
+
+        .results > h2 {
+            margin-bottom: 22px;
+        }
+
+        .result-card {
+            background: #fafafa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .result-card h3 {
+            color: #087e78;
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+
+        .result-card p {
+            font-size: 14px;
+            margin-bottom: 9px;
+        }
+
+        /* Supplement Recommendations */
+
+        .supplement-section {
+            background: #f0fdf4;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #dcfce7;
+        }
+
+        .supplement-section h3 {
+            color: #087e78;
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .supplement-section ul {
+            padding-left: 22px;
+            font-size: 15px;
+            line-height: 2;
+        }
+
+        /* Recommended Foods */
+
+        .food-section {
+            background: #eef2ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .food-section > h3 {
+            font-size: 21px;
+            margin-bottom: 22px;
+            color: #222;
+        }
+
+        .food-item {
+            background: white;
+            border-left: 5px solid #2563eb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 12px;
+        }
+
+        .food-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .food-item h4 {
+            font-size: 17px;
+            margin-bottom: 18px;
+            color: #222;
+        }
+
+        .food-item p {
+            font-size: 16px;
+            margin-bottom: 16px;
+            color: #333;
+        }
+
+        .food-item p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Mobile Responsive */
+
+        @media(max-width: 600px) {
+
+            .container {
+                padding: 20px 15px;
+            }
+
+            .field-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .food-item {
+                padding: 16px;
+            }
+
+            .food-item p {
+                font-size: 14px;
+            }
+
+        }
+
     </style>
 
 </head>
@@ -87,124 +255,344 @@
 <body>
 
 <div class="container">
-    <div class="card">
 
-        <h1>NutriFit AI</h1>
+    <h2>NutriFit</h2>
 
-        <form action="/predict" method="POST" id="nutritionForm">
+    <!-- Calculator Form -->
 
-            <input type="number" name="age" id="age"
-                   placeholder="Age" min="1" max="100" required>
-            <div class="error" id="ageError">Age must be between 1 and 100</div>
+    <form action="/predict" method="POST"
+          class="calculator-form" id="calculatorForm">
 
-            <input type="number" name="weight" id="weight"
-                   placeholder="Weight (kg)" min="1" max="300" required>
-            <div class="error" id="weightError">Weight must be between 1 and 300 kg</div>
+        <!-- Gender -->
 
-            <input type="number" name="height" id="height"
-                   placeholder="Height (cm)" min="50" max="250" required>
-            <div class="error" id="heightError">Height must be between 50 and 250 cm</div>
+        <div class="field">
 
-        <label style="font-weight:bold; color:#2c3e50;">Fitness Goal</label>
-            <select name="goal">
-                <option value="muscle_gain">Muscle Gain</option>
-                <option value="fat_loss">Fat Loss</option>
-                <option value="weight_gain">Weight Gain</option>
-            </select>
-            
-        <label style="font-weight:bold; color:#2c3e50;">Activity Type</label>
-            <select name="activity">
-                <option value="low">Low Activity</option>
-                <option value="moderate">Moderate Activity</option>
-                <option value="high">High Activity</option>
-            </select>
+            <label>Gender</label>
 
-            <button type="submit">Generate Plan</button>
+            <div class="toggle">
 
-        </form>
+                <label>
+                    <input type="radio" name="gender"
+                           value="male" checked>
+                    <span>Male</span>
+                </label>
 
-        {% if calories %}
+                <label>
+                    <input type="radio" name="gender"
+                           value="female">
+                    <span>Female</span>
+                </label>
 
-        <div class="results">
-
-            <h2>Your Nutrition Plan</h2>
-
-            <div class="stat">
-                🔥 Calories Needed: <strong>{{ calories }}</strong> kcal/day
             </div>
 
-            <div class="stat">
-                💪 Protein Needed: <strong>{{ protein }}</strong> g/day
+        </div>
+
+        <!-- Age -->
+
+        <div class="field">
+
+            <label>Age</label>
+
+            <input type="number"
+                   name="age"
+                   placeholder="Enter your age"
+                   min="1"
+                   required>
+
+        </div>
+
+        <!-- Measurement Unit -->
+
+        <div class="field">
+
+            <label>Measurement Unit</label>
+
+            <div class="toggle">
+
+                <label>
+                    <input type="radio"
+                           name="unit"
+                           value="metric"
+                           checked>
+                    <span>Metric (kg / cm)</span>
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="unit"
+                           value="us">
+                    <span>US (lbs / inches)</span>
+                </label>
+
             </div>
 
-            <h3>Recommended Supplements</h3>
+        </div>
+
+        <!-- Height and Weight -->
+
+        <div class="field-row">
+
+            <div class="field">
+
+                <label id="heightLabel">Height (cm)</label>
+
+                <input type="number"
+                       name="height"
+                       id="height"
+                       step="any"
+                       placeholder="Enter height"
+                       min="1"
+                       required>
+
+            </div>
+
+            <div class="field">
+
+                <label id="weightLabel">Weight (kg)</label>
+
+                <input type="number"
+                       name="weight"
+                       id="weight"
+                       step="any"
+                       placeholder="Enter weight"
+                       min="1"
+                       required>
+
+            </div>
+
+        </div>
+
+        <!-- Activity and Goal -->
+
+        <div class="field-row">
+
+            <div class="field">
+
+                <label>Activity Level</label>
+
+                <select name="activity" required>
+
+                    <option value="low">
+                        Little / No Training
+                    </option>
+
+                    <option value="moderate" selected>
+                        Moderate Activity
+                    </option>
+
+                    <option value="high">
+                        Very Active
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="field">
+
+                <label>Fitness Goal</label>
+
+                <select name="goal" required>
+
+                    <option value="muscle_gain">
+                        Gain Muscle Mass
+                    </option>
+
+                    <option value="fat_loss">
+                        Lose Fat
+                    </option>
+
+                    <option value="maintenance">
+                        Maintenance
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <!-- Submit -->
+
+        <button type="submit" class="calculate-btn">
+            Generate Plan
+        </button>
+
+    </form>
+
+
+    <!-- Prediction Results -->
+
+    {% if calories is defined %}
+
+    <div class="results">
+
+        <h2>Your Personalized Nutrition Plan</h2>
+
+        <!-- BMI Analysis -->
+
+        <div class="result-card">
+
+            <h3>BMI Analysis</h3>
+
+            <p>
+                Your BMI:
+                <strong>{{ bmi }}</strong>
+            </p>
+
+            <p>
+                BMI Category:
+                <strong>{{ bmi_category }}</strong>
+            </p>
+
+        </div>
+
+
+        <!-- Daily Calorie Requirements -->
+
+        <div class="result-card">
+
+            <h3>Daily Calorie Requirements</h3>
+
+            <p>
+                <strong>{{ calories }}</strong> Calories/day
+            </p>
+
+            <p>
+                Protein Requirement:
+                <strong>{{ protein }} g</strong>
+            </p>
+
+        </div>
+
+
+        <!-- Supplement Recommendations -->
+
+        <div class="supplement-section">
+
+            <h3>Supplement Recommendations</h3>
+
             <ul>
-                {% for s in supplements %}
-                    <li>{{ s }}</li>
+
+                {% for supplement in supplements %}
+
+                    <li>{{ supplement }}</li>
+
                 {% endfor %}
+
             </ul>
 
+        </div>
+
+
+        <!-- Recommended Foods -->
+
+        <div class="food-section">
+
             <h3>Recommended Foods</h3>
+
             {% for food in foods %}
-            <div class="food-card">
-                <strong>{{ food['Food'] }}</strong>
-                <p>Calories: {{ food['Calories_100g'] }} kcal / 100g</p>
-                <p>Protein: {{ food['Protein_100g'] }} g / 100g</p>
-                <p>Best Meal: {{ food['Meal'] }}</p>
+
+            <div class="food-item">
+
+                <h4>
+                    {{ food.get('Food',
+                       food.get('food', 'Food')) }}
+                </h4>
+
+                <p>
+                    Calories:
+                    {{ food.get('Calories_100g',
+                       food.get('Calories', 0)) }}
+                    kcal / 100g
+                </p>
+
+                <p>
+                    Protein:
+                    {{ food.get('Protein_100g',
+                       food.get('Protein', 0)) }}
+                    g / 100g
+                </p>
+
+                <p>
+                    Best Meal:
+                    {{ food.get('Best_Meal',
+                       food.get('Best Meal',
+                       'Not specified')) }}
+                </p>
+
             </div>
+
             {% endfor %}
 
         </div>
 
-        {% endif %}
-
     </div>
+
+    {% endif %}
+
 </div>
 
+
+<!-- JavaScript -->
+
 <script>
-    const form = document.getElementById('nutritionForm');
-    const fields = {
-        age:    { id: 'age',    error: 'ageError',    min: 1,  max: 100 },
-        weight: { id: 'weight', error: 'weightError', min: 1,  max: 300 },
-        height: { id: 'height', error: 'heightError', min: 50, max: 250 }
-    };
 
-    // Block minus, plus and e key on all number inputs
-    document.querySelectorAll('input[type="number"]').forEach(function(input) {
-        input.addEventListener('keydown', function(e) {
-            if (e.key === '-' || e.key === 'e' || e.key === '+') {
-                e.preventDefault();
-            }
-        });
+    // Measurement Unit Selection
 
-        // Fix value if user uses arrow keys to go below min
-        input.addEventListener('input', function() {
-            if (this.value < 0) this.value = 1;
-        });
-    });
+    const heightInput = document.getElementById("height");
+    const weightInput = document.getElementById("weight");
 
-    // Validate on submit
-    form.addEventListener('submit', function(e) {
-        let valid = true;
+    const heightLabel = document.getElementById("heightLabel");
+    const weightLabel = document.getElementById("weightLabel");
 
-        Object.values(fields).forEach(function(field) {
-            const input = document.getElementById(field.id);
-            const error = document.getElementById(field.error);
-            const value = parseFloat(input.value);
+    document.querySelectorAll('input[name="unit"]').forEach(radio => {
 
-            if (!value || value < field.min || value > field.max) {
-                error.style.display = 'block';
-                input.style.border = '1px solid red';
-                valid = false;
+        radio.addEventListener("change", function() {
+
+            if (this.value === "us") {
+
+                heightLabel.textContent = "Height (inches)";
+                weightLabel.textContent = "Weight (lbs)";
+
             } else {
-                error.style.display = 'none';
-                input.style.border = '1px solid #ccc';
+
+                heightLabel.textContent = "Height (cm)";
+                weightLabel.textContent = "Weight (kg)";
+
             }
+
         });
 
-        if (!valid) e.preventDefault();
     });
+
+
+    // Convert US Measurements to Metric
+
+    document.getElementById("calculatorForm").addEventListener(
+        "submit",
+        function(event) {
+
+            const selectedUnit = document.querySelector(
+                'input[name="unit"]:checked'
+            ).value;
+
+            if (selectedUnit === "us") {
+
+                const height = parseFloat(heightInput.value);
+                const weight = parseFloat(weightInput.value);
+
+                heightInput.value = (height * 2.54).toFixed(2);
+
+                weightInput.value = (weight * 0.453592).toFixed(2);
+
+            }
+
+        }
+    );
+
 </script>
 
 </body>
+
 </html>
